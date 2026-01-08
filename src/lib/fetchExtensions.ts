@@ -1,5 +1,5 @@
 import fetch, { Headers } from 'node-fetch';
-import Variables from '../routes/api/globalVariables.js';
+import Variables from '$api/globalVariables.js';
 import ApiKeys from './server/apiKeys.js';
 
 export async function fetchGithubApi(
@@ -23,13 +23,13 @@ export async function fetchGithubApi(
 		if (!response.ok) {
 			if (Variables.processAddingRepos === false) return null;
 
-			// Try again in 5 second
+			// Try again in 5 seconds
 			currentRetry += 1;
 			console.log('Request failed. Retrying in 5 seconds...');
 			await new Promise((resolve) => setTimeout(resolve, 5000));
-			return fetchGithubApi(apiUrl, currentRetry + 1);
+			return fetchGithubApi(apiUrl, currentRetry);
 		} else return await response.text();
 	}
 
-	return null!;
+	return null;
 }

@@ -1,6 +1,6 @@
 # Random Github Repository Generator 
 
-A website that give you random GitHub repository to get inspired
+A website that gives you random GitHub repositories to get inspired
 
 <img src="https://rayanestaszewski.fr/assets/rgr.png"/>
 

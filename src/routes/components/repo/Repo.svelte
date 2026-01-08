@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { createEventDispatcher, onMount } from 'svelte';
-	import type { CRepo } from '../../../models/Repo.ts';
-	import Loading from '../../../assets/loading.gif';
+	import type { CRepo } from '$lib/models/Repo.js';
+	import Loading from '$assets/loading.gif';
 
 	export let randomRepo: CRepo;
 	const dispatcher = createEventDispatcher();

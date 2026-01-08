@@ -1,6 +1,6 @@
 <script lang="ts">
-	export let minimumStars: Number = 0;
-	export let maximumStars: Number = 1000000;
+	export let minimumStars: number = 0;
+	export let maximumStars: number = 1000000;
 </script>
 
 <div class="flex flex-row gap-3 items-center md:mt-0 -mt-7">

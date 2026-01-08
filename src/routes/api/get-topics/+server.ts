@@ -1,8 +1,5 @@
-import Repo from '../../../lib/models/Repo.js';
-import Sequelize, { Op } from '@sequelize/core';
-import Topics from '../../../lib/models/Topic.js';
-import { sequelize } from '../database/db.js';
-import Variables from '../globalVariables.js';
+import Topics from '$lib/models/Topic.js';
+import Variables from '$api/globalVariables.js';
 
 /** @type {import('./$types').RequestHandler} */
 export async function GET({ url }: { url: URL }) {
