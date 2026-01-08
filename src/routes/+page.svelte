@@ -1,16 +1,16 @@
 <script lang="ts">
-	import TopicsContainer from './components/topics/TopicsContainer.svelte';
-	import SelectedTopics from './components/topics/SelectedTopics.svelte';
-	import StarSelector from './components/stars/StarSelector.svelte';
-	import Repo from './components/repo/Repo.svelte';
-	import NumberOfRepo from './components/repo/NumberOfRepo.svelte';
-	import GithubLogo from '../assets/github-logo.png';
+	import TopicsContainer from '$components/topics/TopicsContainer.svelte';
+	import SelectedTopics from '$components/topics/SelectedTopics.svelte';
+	import StarSelector from '$components/stars/StarSelector.svelte';
+	import Repo from '$components/repo/Repo.svelte';
+	import NumberOfRepo from '$components/repo/NumberOfRepo.svelte';
+	import GithubLogo from '$assets/github-logo.png';
 
 	import { onMount } from 'svelte';
 
-	import BookmarkIcon from '../assets/favorite.png';
-	import Close from '../assets/close.png';
-	import BookmarkedRepos from './components/bookmark/BookmarkedRepos.svelte';
+	import BookmarkIcon from '$assets/favorite.png';
+	import Close from '$assets/close.png';
+	import BookmarkedRepos from '$components/bookmark/BookmarkedRepos.svelte';
 
 	import type { CTopic } from '$lib/models/Topic.js';
 	import type { CRepo } from '$lib/models/Repo.js';
@@ -19,8 +19,8 @@
 	let toggleShowBookmarkedRepos: boolean = false;
 
 	let selectedTopics: CTopic[] = [];
-	let minimumStars: Number = 0;
-	let maximumStars: Number = 1_000_000;
+	let minimumStars: number = 0;
+	let maximumStars: number = 1_000_000;
 	let numberOfRepo: number = -1;
 
 	$: selectedTopics, filtersHadBeenUpdated();

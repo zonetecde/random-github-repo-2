@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import type { CTopic } from '../../../models/Topic.ts';
+	import type { CTopic } from '$lib/models/Topic.js';
 
 	let topics: CTopic[];
 	let search = '';

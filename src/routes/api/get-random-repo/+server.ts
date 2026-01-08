@@ -1,7 +1,7 @@
-import Repo, { CRepo } from '../../../lib/models/Repo.js';
+import Repo, { CRepo } from '$lib/models/Repo.js';
 import Sequelize, { Op, type Filterable } from '@sequelize/core';
-import { fetchGithubApi } from '../../../lib/fetchExtensions.js';
-import Variables from '../globalVariables.js';
+import { fetchGithubApi } from '$lib/fetchExtensions.js';
+import Variables from '$api/globalVariables.js';
 import fs from 'fs';
 
 async function RepoIdToRepo(id: number, randomRepo: Repo) {
@@ -57,8 +57,8 @@ export async function GET({ url }: { url: URL }) {
 	const matchedRepos = await Repo.findAll({
 		where: whereParams,
 		order: Sequelize.literal('RANDOM()'),
-		limit: 5 // returns 50 random repos that match the topics
-		// and so that the client don't have to request 50 times
+		limit: 5 // Returns 5 random repos that match the topics
+		// so that the client doesn't have to request multiple times
 	});
 
 	// End chrono
