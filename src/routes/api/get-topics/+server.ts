@@ -1,5 +1,4 @@
 import Topics from '$lib/models/Topic.js';
-import { sequelize } from '$api/database/db.js';
 import Variables from '$api/globalVariables.js';
 
 /** @type {import('./$types').RequestHandler} */
