@@ -1,13 +1,13 @@
 # Random Github Repository Generator 
 
-A website that give you random GitHub repository to get inspired
+A website that gives you random GitHub repositories to get inspired
 
 <img src="https://rayanestaszewski.fr/assets/rgr.png"/>
 
 ### Set up:
 
 - Clone the repo
-- Add an `ApiKeys.ts` file to `src/lib/server/ApiKeys.ts` containing your tokens to use GitHub's API, like this :
+- Add an `apiKeys.ts` file to `src/lib/server/apiKeys.ts` containing your tokens to use GitHub's API, like this :
 ```ts
 export default class ApiKeys {
 	static apiKeys: string[] = [

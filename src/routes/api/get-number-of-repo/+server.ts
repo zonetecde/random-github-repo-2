@@ -1,8 +1,7 @@
-import Repo, { CRepo } from '../../../lib/models/Repo.js';
-import Sequelize, { Op, type Filterable } from '@sequelize/core';
-import Variables from '../globalVariables.js';
+import Repo from '$lib/models/Repo.js';
+import Sequelize, { Op } from '@sequelize/core';
+import Variables from '$api/globalVariables.js';
 
-/** @type {import('./$types').RequestHandler} */
 export async function GET({ url }: { url: URL }) {
 	Variables.pauseAddingRepos();
 

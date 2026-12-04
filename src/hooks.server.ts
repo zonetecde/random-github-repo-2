@@ -1,1 +1,1 @@
-import { sequelize } from '$lib/server/index.js';
+import '$lib/server/index.js';

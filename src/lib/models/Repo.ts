@@ -27,6 +27,16 @@ export default class Repo extends Model<InferAttributes<Repo>, InferCreationAttr
 	declare topics: string;
 }
 
+type GithubRepoData = {
+	name?: string | null;
+	full_name: string;
+	description?: string | null;
+	id: number;
+	language?: string | null;
+	stargazers_count: number;
+	topics?: string[];
+};
+
 export class CRepo {
 	RepoName: string;
 	Creator: string;
@@ -38,11 +48,11 @@ export class CRepo {
 	Star: number;
 	Topics: string;
 
-	constructor(item: any, randomRepo: Repo) {
+	constructor(item: GithubRepoData, randomRepo: Repo) {
 		this.RepoName = item.name ?? '';
 		this.Creator = item.full_name.split('/')[0] ?? '';
 		this.Category = '';
-		this.Description = item.description;
+		this.Description = item.description ?? '';
 		this.Id = item.id;
 		this.ImageUrl = '';
 		this.ProgrammingLanguage = item.language ?? '';
@@ -51,31 +61,35 @@ export class CRepo {
 
 		// Update the star count if it's different
 		if (this.Star !== item.stargazers_count) {
-			randomRepo.update({ star: item.stargazers_count });
-			randomRepo.save();
+			randomRepo
+				.update({ star: item.stargazers_count })
+				.catch((error) => console.error('Failed to update star count:', error));
 			console.log('Updated star count');
 		}
-		// Update the topics if it's different
-		let topicArray = this.Topics.split(',');
 
-		// Si des topics présents dans le repo ne sont pas dans la base de données, on les ajoute
-		if ((item.topics as string[]).every((topic: string) => topicArray.includes(topic)) === false) {
-			// On ajoute les topics du repo qui sont absent à la base de données
-			(item.topics as string[]).forEach((topic: string) => {
+		// Update the topics if it's different
+		const topicArray = this.Topics.split(',');
+		const itemTopics = item.topics ?? [];
+
+		// If topics from the repo are missing from the database, add them
+		if (itemTopics.every((topic: string) => topicArray.includes(topic)) === false) {
+			// Add the repo's topics that are missing from the database
+			itemTopics.forEach((topic: string) => {
 				if (!topicArray.includes(topic)) {
 					topicArray.push(topic);
 				}
 			});
 
-			// On met à jour les topics du repo
-			let newTopics = ',' + topicArray.join(',') + ',';
+			// Update the repo's topics
+			const newTopics = ',' + topicArray.join(',') + ',';
 
 			if (newTopics !== ',,') {
 				// console.log('Old topics:', this.Topics);
 				// console.log('New topics:', newTopics);
 
-				randomRepo.update({ topics: newTopics });
-				randomRepo.save();
+				randomRepo
+					.update({ topics: newTopics })
+					.catch((error) => console.error('Failed to update topics:', error));
 				console.log('Updated topics');
 			}
 		}
