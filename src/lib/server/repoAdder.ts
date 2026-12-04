@@ -5,20 +5,20 @@ import { fetchGithubApi } from '$lib/fetchExtensions.js';
 import Repo from '$lib/models/Repo.js';
 
 async function addReposLoop(specialLoop: boolean = false) {
-	let removedTopics: string[] = [];
+	const removedTopics: string[] = [];
 
 	const topics: Topic[] = (await Topic.findAll()).toSorted((a, b) => {
 		return a.numberOfRepo < b.numberOfRepo ? 1 : -1;
 	});
 
-	const tasks: Promise<any>[] = [];
+	const tasks: Promise<unknown>[] = [];
 
 	for (let i = 0; i < topics.length; i++) {
 		const topic = topics[i];
 
 		for (let page = 1; page <= 5; page++) {
 			tasks.push(
-				new Promise(async (resolve) => {
+				(async () => {
 					// Wait if adding repos is paused
 					if (!Variables.processAddingRepos) {
 						await waitToContinue();
@@ -71,7 +71,8 @@ async function addReposLoop(specialLoop: boolean = false) {
 											topic.name.toLowerCase() === lowerCaseWord || topic.tag === lowerCaseWord
 									)
 								) {
-									formattedTopics += formattedTopics.length !== 0 ? ',' : '' + lowerCaseWord;
+									formattedTopics +=
+										(formattedTopics.length !== 0 ? ',' : '') + lowerCaseWord;
 								}
 							});
 
@@ -101,8 +102,8 @@ async function addReposLoop(specialLoop: boolean = false) {
 						}
 					}
 
-					resolve(`Done adding repos for topic ${topic.tag}`);
-				})
+					return `Done adding repos for topic ${topic.tag}`;
+				})()
 			);
 		}
 

@@ -14,7 +14,7 @@
 	$: minimumStars, updateNumberOfRepo();
 	$: maximumStars, updateNumberOfRepo();
 
-	let delay: NodeJS.Timeout;
+	let delay: ReturnType<typeof setTimeout>;
 
 	/**
 	 * Fetches the number of repos according to the selected filters from the API

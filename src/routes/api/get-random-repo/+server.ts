@@ -1,5 +1,5 @@
 import Repo, { CRepo } from '$lib/models/Repo.js';
-import Sequelize, { Op, type Filterable } from '@sequelize/core';
+import Sequelize, { Op } from '@sequelize/core';
 import { fetchGithubApi } from '$lib/fetchExtensions.js';
 import Variables from '$api/globalVariables.js';
 import fs from 'fs';

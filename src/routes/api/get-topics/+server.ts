@@ -2,7 +2,7 @@ import Topics from '$lib/models/Topic.js';
 import Variables from '$api/globalVariables.js';
 
 /** @type {import('./$types').RequestHandler} */
-export async function GET({ url }: { url: URL }) {
+export async function GET() {
 	Variables.pauseAddingRepos();
 
 	return new Response(JSON.stringify(await Topics.findAll()));
